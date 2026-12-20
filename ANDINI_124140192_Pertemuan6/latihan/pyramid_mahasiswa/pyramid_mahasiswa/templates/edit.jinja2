@@ -1,0 +1,29 @@
+{% extends "layout.jinja2" %}
+
+{% block content %}
+
+<div class="container">
+    <h1>Edit Data Mahasiswa</h1>
+
+    <form action="{{ request.route_url('edit_mahasiswa', id=mahasiswa.id) }}"
+          method="POST">
+
+        <label>NIM</label>
+        <input type="text" name="nim" value="{{ mahasiswa.nim }}" required>
+
+        <label>Nama</label>
+        <input type="text" name="nama" value="{{ mahasiswa.nama }}" required>
+
+        <label>Jurusan</label>
+        <input type="text" name="jurusan" value="{{ mahasiswa.jurusan }}" required>
+
+        <label>Angkatan</label>
+        <input type="number" name="angkatan" value="{{ mahasiswa.angkatan }}" required>
+
+        <button type="submit">Simpan Perubahan</button>
+
+        <a href="{{ request.route_url('home') }}">Kembali</a>
+    </form>
+</div>
+
+{% endblock content %}

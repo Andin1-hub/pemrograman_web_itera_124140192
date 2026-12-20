@@ -1,0 +1,78 @@
+
+{% extends "layout.jinja2" %}
+
+{% block content %}
+
+<div class="container">
+    <h1>Data Mahasiswa</h1>
+    <p>Aplikasi CRUD Mahasiswa menggunakan Pyramid dan PostgreSQL</p>
+
+    <hr>
+
+    <h2>Tambah Mahasiswa</h2>
+
+    <form action="{{ request.route_url('tambah_mahasiswa') }}" method="POST">
+
+        <label>NIM</label>
+        <input type="text" name="nim" placeholder="Masukkan NIM" required>
+
+        <label>Nama</label>
+        <input type="text" name="nama" placeholder="Masukkan Nama" required>
+
+        <label>Jurusan</label>
+        <input type="text" name="jurusan" placeholder="Masukkan Jurusan" required>
+
+        <label>Angkatan</label>
+        <input type="number" name="angkatan" placeholder="Masukkan Angkatan" required>
+
+        <button type="submit">Tambah Mahasiswa</button>
+    </form>
+
+    <hr>
+
+    <h2>Daftar Mahasiswa</h2>
+
+    <table border="1" cellpadding="10" cellspacing="0" width="100%">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>NIM</th>
+                <th>Nama</th>
+                <th>Jurusan</th>
+                <th>Angkatan</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for m in mahasiswa %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ m.nim }}</td>
+                <td>{{ m.nama }}</td>
+                <td>{{ m.jurusan }}</td>
+                <td>{{ m.angkatan }}</td>
+                <td>
+                    <a href="{{ request.route_url('edit_mahasiswa', id=m.id) }}">
+                        <button type="button">Edit</button>
+                    </a>
+
+                    <form action="{{ request.route_url('hapus_mahasiswa') }}" method="POST">
+                        <input type="hidden" name="id" value="{{ m.id }}">
+                        <button type="submit"
+                            onclick="return confirm('Yakin ingin menghapus data ini?')">
+                            Hapus
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6">Belum ada data mahasiswa.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock content %}
